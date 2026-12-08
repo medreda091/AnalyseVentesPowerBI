@@ -1,0 +1,118 @@
+// Mesures DAX du modèle AnalyseVentesPowerBI.
+// À créer une par une dans Power BI Desktop, dans une table vide "_Mesures"
+// (Accueil > Entrer des données, puis supprimer la colonne par défaut).
+// Convention du projet : le chiffre d'affaires et la marge sont nets,
+// c'est-à-dire calculés hors lignes retournées (Retour = 1).
+// Formats conseillés indiqués en commentaire au-dessus de chaque mesure.
+
+// Format : devise, 0 décimale
+Chiffre d'affaires HT =
+CALCULATE(
+    SUM(FaitsVentes[MontantHT]),
+    FaitsVentes[Retour] = 0
+)
+
+// Format : devise, 0 décimale
+Marge HT =
+CALCULATE(
+    SUM(FaitsVentes[MargeHT]),
+    FaitsVentes[Retour] = 0
+)
+
+// Format : pourcentage, 1 décimale
+Taux de marge =
+DIVIDE([Marge HT], [Chiffre d'affaires HT])
+
+// Format : nombre entier
+Nombre de commandes =
+CALCULATE(
+    DISTINCTCOUNT(FaitsVentes[NumeroCommande]),
+    FaitsVentes[Retour] = 0
+)
+
+// Format : nombre entier
+Nombre de lignes de vente =
+CALCULATE(
+    COUNTROWS(FaitsVentes),
+    FaitsVentes[Retour] = 0
+)
+
+// Format : nombre entier
+Quantité vendue =
+CALCULATE(
+    SUM(FaitsVentes[Quantite]),
+    FaitsVentes[Retour] = 0
+)
+
+// Format : devise, 2 décimales
+Panier moyen =
+DIVIDE([Chiffre d'affaires HT], [Nombre de commandes])
+
+// Format : nombre entier
+Clients actifs =
+CALCULATE(
+    DISTINCTCOUNT(FaitsVentes[ClientId]),
+    FaitsVentes[Retour] = 0
+)
+
+// Format : devise, 0 décimale
+CA par client actif =
+DIVIDE([Chiffre d'affaires HT], [Clients actifs])
+
+// Lignes retournées rapportées à l'ensemble des lignes, retours inclus.
+// Format : pourcentage, 1 décimale
+Taux de retour =
+DIVIDE(
+    CALCULATE(COUNTROWS(FaitsVentes), FaitsVentes[Retour] = 1),
+    COUNTROWS(FaitsVentes)
+)
+
+// Remise moyenne pondérée par le montant avant remise, hors retours.
+// Format : pourcentage, 1 décimale
+Taux de remise moyen =
+DIVIDE(
+    CALCULATE(
+        SUMX(
+            FaitsVentes,
+            FaitsVentes[Quantite] * FaitsVentes[PrixUnitaireHT]
+                * FaitsVentes[RemisePourcent] / 100
+        ),
+        FaitsVentes[Retour] = 0
+    ),
+    CALCULATE(
+        SUMX(
+            FaitsVentes,
+            FaitsVentes[Quantite] * FaitsVentes[PrixUnitaireHT]
+        ),
+        FaitsVentes[Retour] = 0
+    )
+)
+
+// Nécessite DimDate marquée comme table de dates (colonne Date).
+// Format : devise, 0 décimale
+CA N-1 =
+CALCULATE(
+    [Chiffre d'affaires HT],
+    SAMEPERIODLASTYEAR(DimDate[Date])
+)
+
+// Format : pourcentage, 1 décimale
+Évolution CA vs N-1 =
+DIVIDE([Chiffre d'affaires HT] - [CA N-1], [CA N-1])
+
+// Cumul du CA depuis le 1er janvier de l'année en contexte.
+// Format : devise, 0 décimale
+CA cumul annuel =
+TOTALYTD([Chiffre d'affaires HT], DimDate[Date])
+
+// Part de la catégorie dans le CA total, toutes catégories confondues.
+// Format : pourcentage, 1 décimale
+Part du CA par catégorie =
+DIVIDE(
+    [Chiffre d'affaires HT],
+    CALCULATE([Chiffre d'affaires HT], ALL(DimProduit[Categorie]))
+)
+
+// Format : devise, 2 décimales
+Marge par commande =
+DIVIDE([Marge HT], [Nombre de commandes])
