@@ -1,0 +1,37 @@
+ProduitId,NomProduit,Categorie,SousCategorie,Marque,PrixCatalogueHT,CoutUnitaireHT
+1,Canapé 3 places tissu,Mobilier,Salon,NovaMaison,749.00,464.38
+2,Table à manger chêne,Mobilier,Salle à manger,Atelier Bois,549.00,329.40
+3,Chaise scandinave,Mobilier,Salle à manger,Atelier Bois,119.00,69.02
+4,Lit double 160x200,Mobilier,Chambre,NovaMaison,629.00,402.56
+5,Armoire 2 portes,Mobilier,Chambre,NovaMaison,459.00,289.17
+6,Bureau compact,Mobilier,Bureau,Atelier Bois,249.00,141.93
+7,Bibliothèque 5 étagères,Mobilier,Salon,Atelier Bois,329.00,194.11
+8,Réfrigérateur combiné,Électroménager,Froid,FroidPlus,899.00,665.26
+9,Lave-linge 9 kg,Électroménager,Lavage,FroidPlus,649.00,467.28
+10,Four encastrable,Électroménager,Cuisson,CuisinePro,579.00,405.30
+11,Plaque induction,Électroménager,Cuisson,CuisinePro,429.00,296.01
+12,Aspirateur robot,Électroménager,Entretien,MaisonTech,399.00,263.34
+13,Machine à café expresso,Cuisine,Petit électroménager,CuisinePro,279.00,170.19
+14,Robot cuiseur,Cuisine,Petit électroménager,CuisinePro,449.00,282.87
+15,Set de casseroles inox,Cuisine,Ustensiles,NovaMaison,149.00,77.48
+16,Service de table 24 pièces,Cuisine,Arts de la table,NovaMaison,89.00,44.50
+17,Couteaux de chef x3,Cuisine,Ustensiles,Atelier Bois,119.00,64.26
+18,Lampe de salon arc,Éclairage,Lampadaires,Lumière&Co,189.00,103.95
+19,Suspension métal noir,Éclairage,Suspensions,Lumière&Co,129.00,68.37
+20,Lampe de bureau LED,Éclairage,Lampes de bureau,MaisonTech,59.00,30.09
+21,Guirlande lumineuse 10 m,Éclairage,Décoration lumineuse,Lumière&Co,39.00,18.72
+22,Tapis berbère 160x230,Décoration,Tapis,NovaMaison,229.00,128.24
+23,Miroir rond doré,Décoration,Miroirs,Lumière&Co,99.00,51.48
+24,Coussins déco x2,Décoration,Textile,NovaMaison,45.00,21.15
+25,Plaid coton bio,Décoration,Textile,NovaMaison,55.00,26.95
+26,Vase céramique,Décoration,Objets déco,Atelier Bois,35.00,16.10
+27,Salon de jardin 4 places,Jardin,Mobilier extérieur,NovaMaison,699.00,454.35
+28,Parasol déporté 3 m,Jardin,Mobilier extérieur,NovaMaison,249.00,149.40
+29,Tondeuse électrique,Jardin,Entretien,MaisonTech,329.00,223.72
+30,Kit outils jardin,Jardin,Outils,Atelier Bois,79.00,39.50
+31,Pot de fleurs XL,Jardin,Pots et plantes,NovaMaison,49.00,23.52
+32,Matelas mémoire de forme,Mobilier,Chambre,NovaMaison,549.00,334.89
+33,Dressing modulaire,Mobilier,Rangement,Atelier Bois,799.00,527.34
+34,Climatiseur mobile,Électroménager,Confort,FroidPlus,499.00,354.29
+35,Purificateur d'air,Électroménager,Confort,MaisonTech,229.00,146.56
+36,Bouilloire inox,Cuisine,Petit électroménager,CuisinePro,49.00,25.48

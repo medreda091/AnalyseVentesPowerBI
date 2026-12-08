@@ -1,0 +1,10 @@
+MagasinId,NomMagasin,Ville,Region,TypeMagasin,SurfaceM2
+1,NovaMaison Lyon Part-Dieu,Lyon,Auvergne-Rhône-Alpes,Magasin,2400
+2,NovaMaison Paris Italie,Paris,Île-de-France,Magasin,3100
+3,NovaMaison Nantes Atlantis,Nantes,Pays de la Loire,Magasin,1900
+4,NovaMaison Bordeaux Lac,Bordeaux,Nouvelle-Aquitaine,Magasin,2100
+5,NovaMaison Lille Europe,Lille,Hauts-de-France,Magasin,1800
+6,NovaMaison Marseille Grand Littoral,Marseille,Provence-Alpes-Côte d'Azur,Magasin,2200
+7,NovaMaison Toulouse Blagnac,Toulouse,Occitanie,Magasin,2000
+8,NovaMaison Strasbourg Hautepierre,Strasbourg,Grand Est,Magasin,1600
+9,NovaMaison en ligne,En ligne,France entière,En ligne,0
